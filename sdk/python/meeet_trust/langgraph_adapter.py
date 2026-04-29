@@ -69,7 +69,7 @@ class LangGraphAdapter:
             self.logger.info(f"LangGraph node: checking trust for {agent_did}")
             
             try:
-                trust_data = self.guard._get_trust_score(agent_did)
+                trust_data = self.guard.check_trust(agent_did)
                 trust_score = trust_data.get("trust_score", 0)
                 sara_risk = trust_data.get("sara_risk", 0)
                 
@@ -138,7 +138,7 @@ class LangGraphAdapter:
             agent_did = state.get(agent_did_field, "unknown")
             
             try:
-                trust_data = self.guard._get_trust_score(agent_did)
+                trust_data = self.guard.check_trust(agent_did)
                 trust_score = trust_data.get("trust_score", 0)
                 
                 if trust_score >= min_trust:
